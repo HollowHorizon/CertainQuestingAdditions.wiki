@@ -6,12 +6,25 @@ First of all enable shader background in config (`/certain-questing-additions co
 
 ## 📁 File Location
 
-To customize the background, you need to use a **Resource Pack**.
+To customize default shader background, you need to change the **Resource Pack**.
 The files are located in:
 
 `assets/certain_questing_additions/shaders/core/`
 
-You will primarily work with **`custom_background.fsh`**.
+If you need to use a separate shader for each tab, create a config for shaders using any resource loader, such as KubeJS, for example, `kubejs/assets/certain_questing_additions/chapter_shader.json`:
+```json
+{
+  "default": "certain_questing_additions:custom_background",
+  "chapters": {
+    "ABCD1234": "your_namespace:my_space_shader",
+    "EF567890": "your_namespace:my_nether_shader"
+  }
+}
+```
+
+`ABCD1234` is the Chapter ID, which you can find in `.snbt` files of quest.
+
+It is necessary to use a standard `.json` config for each `.fsh` shader. Review how the default one is structured; essentially, you only need to change the path to your `.fsh` shader in yours.
 
 ---
 
